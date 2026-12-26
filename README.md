@@ -5,35 +5,50 @@
 - **Full Name:** Theophilus Yalley
 - **Student ID:** 22451820
 - **Course:** DCIT 201 – Programming Fundamentals
+## GitHub Repository
 
+[View my DCIT 201 Assignment 1 Repository](https://github.com/johnsmith123-code/dcit201-assignment1-java-22451820)
 --- 
-## How to Compile and Run the Programs
+How to Compile and Run the Programs
 
-Each question is stored in its own folder. Open the terminal in the relevant folder and use the following commands.
-### Question 1 – Encapsulation
+Each question is stored in its own folder. Open the terminal in the main project directory and use the following commands.
 
-```bash
+Question 1 – Encapsulation
+
 cd q1-encapsulation
 javac *.java
 java WalletTest
+
+Question 2 – Inheritance
+
 cd q2-inheritance
 javac *.java
 java VehicleTest
+
+Question 3 – Polymorphism
+
 cd q3-polymorphism
 javac *.java
 java PayrollTest
+
+Question 4 – Abstraction
+
 cd q4-abstraction
 javac *.java
 java NotificationTest
 
+Question 1 – Encapsulation
 
----
+Description
 
-# Question 1 – Encapsulation
+This question demonstrates encapsulation using a Mobile Money Wallet system.
 
-## Program Output
+The MoMoWallet class protects important wallet information by keeping its fields private and providing public methods for controlled access.
 
-```text
+The program supports deposits, withdrawals, transfers, PIN changes and transaction tracking.
+
+Sample Output
+
 Valid deposit: true
 Invalid deposit: false
 Wrong PIN withdrawal: false
@@ -49,39 +64,35 @@ Ama Mensah (024****567): GHS 2000.00
 Kojo Mensah (055****543): GHS 1000.00
 Ama transactions: 3
 Kojo transactions: 1
-```
 
-## Explanation
+Explanation
 
-**Why is there no setBalance() method?**
+A setBalance() method was not provided because the balance should only be changed through controlled transactions such as deposits, withdrawals and transfers.
 
-The balance should only change through controlled operations such as deposits, withdrawals and transfers. This prevents unauthorized or invalid changes.
+A getPin() method was not provided because the PIN is confidential and should not be exposed.
 
-**Why is there no getPin() method?**
+Making the balance public would allow other classes to change it directly without validation, which could lead to incorrect balances.
 
-The PIN is confidential. Providing a getter could expose the user's security information.
+Question 2 – Inheritance
 
-**What could go wrong if balance were public?**
+Description
 
-Anyone could change the balance directly without following the wallet's rules. This could cause unauthorized changes and incorrect balances.
+This question demonstrates inheritance using a vehicle transport system.
 
----
+The Vehicle class serves as the parent class, while Trotro, Taxi and IntercityBus inherit its properties and methods.
 
-# Question 2 – Inheritance
+The VipBus class inherits from IntercityBus, demonstrating multilevel inheritance.
 
-## Class Hierarchy
+Inheritance Structure
 
-```text
 Vehicle
 ├── Trotro
 ├── Taxi
 └── IntercityBus
     └── VipBus
-```
 
-## Program Output
+Sample Output
 
-```text
 Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle
 Fare for 20 km: GHS 21.00
 
@@ -93,31 +104,29 @@ Fare for 20 km: GHS 50.00
 
 Reg: GT-2222-25 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
 Fare for 20 km: GHS 120.00
-```
 
-## Overriding Test
+Explanation
 
-Compiler error:
+Inheritance allows a child class to reuse properties and methods from a parent class.
 
-```text
-Taxi.java:34: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
-public String getRegistrationNumber() {
-              ^
-  overridden method is final
-1 error
-```
+For example, Taxi, Trotro and IntercityBus inherit common vehicle information from the Vehicle class.
 
-**Explanation:**
+VipBus inherits from IntercityBus, demonstrating multilevel inheritance.
 
-The error occurred because `getRegistrationNumber()` in Vehicle was declared `final`. A final method cannot be overridden by a subclass.
+The final keyword prevents a method from being overridden by a subclass.
 
----
+Question 3 – Polymorphism
 
-# Question 3 – Polymorphism
+Description
 
-## Program Output
+This question demonstrates polymorphism using an employee payroll system.
 
-```text
+The program uses an Employee parent class and different employee subclasses, including HourlyEmployee, CommissionEmployee and Intern.
+
+It demonstrates both compile-time and runtime polymorphism.
+
+Sample Output
+
 Staff ID: ST001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 3000.00
 Staff ID: ST002 | Name: Kojo Asare | Role: Hourly | Pay: GHS 3800.00
 Staff ID: ST003 | Name: Akosua Boateng | Role: Commission | Pay: GHS 2500.00
@@ -129,27 +138,29 @@ Ama Mensah is on a fixed salary.
 Kojo Asare worked 180.0 hours.
 Akosua Boateng made sales of GHS 10000.0.
 Yaw Owusu is on a fixed stipend.
-```
 
-## Explanation
+Explanation
 
-**Which parts demonstrate compile-time and run-time polymorphism?**
+Compile-time polymorphism: This is demonstrated through method overloading. The calculateBonus() method has different versions with different parameter lists.
 
-Compile-time polymorphism is demonstrated through method overloading in `calculateBonus()`. The method has different parameter lists.
+Runtime polymorphism: This is demonstrated through method overriding. The subclasses provide their own implementations of methods such as calculatePay() and getRole().
 
-Run-time polymorphism is demonstrated through method overriding. The subclasses provide their own implementations of methods such as `calculatePay()` and `getRole()`.
+An Employee array can store different employee subclass objects. Java determines which overridden method to execute based on the actual object type.
 
-**Why does each employee print the correct role even though the array type is Employee[]?**
+Question 4 – Abstraction
 
-The array stores different employee objects. Java identifies the actual object type at runtime and calls the appropriate overridden method. This allows each employee to display the correct role and pay.
+Description
 
----
+This question demonstrates abstraction using a notification system.
 
-# Question 4 – Abstraction
+The abstract Notification class provides common properties and methods for different notification types.
 
-## Program Output
+The program includes SmsNotification, EmailNotification and PushNotification.
 
-```text
+It also uses the Schedulable interface to demonstrate how different notification types can support scheduling.
+
+Sample Output
+
 ===== SENDING NOTIFICATIONS =====
 Channel: SMS | Recipient: 0241234567 | Message: Your registration has been com... | Cost: GHS 0.05
 Channel: SMS | Recipient: 0551234567 | Message: This is a very long notificati... | Cost: GHS 0.10
@@ -163,31 +174,15 @@ Total notification cost: GHS 0.15
 SMS scheduled for 2026-12-27 09:00 AM to 0241234567
 SMS scheduled for 2026-12-27 09:00 AM to 0551234567
 Email scheduled for 2026-12-27 09:00 AM to student@example.com
-```
 
-## Abstract Class Test
+Explanation
 
-Compiler error:
+An abstract class cannot be instantiated directly. The Notification class provides common features that its subclasses can use and requires subclasses to implement specific notification behaviour.
 
-```text
-NotificationTest.java:54: error: Notification is abstract; cannot be instantiated
-Notification test = new Notification("0241234567", "Hello");
-                    ^
-1 error
-```
+The Schedulable interface defines the scheduling capability.
 
-**Explanation:**
+SmsNotification and EmailNotification implement the interface, while PushNotification does not.
 
-The error occurred because Notification is an abstract class. Abstract classes cannot be instantiated directly.
+AI Tool Usage Declaration
 
-**Why is Notification an abstract class while Schedulable is an interface?**
-
-Notification is an abstract class because it contains shared properties and methods for different notification types, as well as abstract methods that subclasses must implement.
-
-Schedulable is an interface because it defines a capability that classes can implement. SMS and Email support scheduling, while Push Notification does not.
-
----
-
-# AI Tool Usage Declaration
-
-AI assistance was used during this assignment, including explaining Java concepts and compiler errors. 
+AI assistance was used during this assignment,  explaining Java concepts and clarifying compiler errors.  
